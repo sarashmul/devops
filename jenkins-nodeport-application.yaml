@@ -1,0 +1,287 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  annotations:
+    argocd.argoproj.io/hydrate: normal
+    argocd.argoproj.io/hydrate-timestamp: "2026-12-14T23:11:10.77020666Z"
+  creationTimestamp: "2026-12-14T23:02:20Z"
+  generation: 41
+  name: jenkins-nodeport
+  namespace: argocd
+  resourceVersion: "22416"
+  uid: d2e7b606-0884-4cd0-947b-7f1deddce96c
+spec:
+  destination:
+    namespace: jenkins-nodeport
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    helm:
+      valueFiles:
+      - values-nodeport.yaml
+    path: charts/jenkins
+    repoURL: https://github.com/sarashmul/devops.git
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+status:
+  controllerNamespace: argocd
+  health:
+    lastTransitionTime: "2026-12-14T23:03:29Z"
+    status: Healthy
+  history:
+  - deployStartedAt: "2026-12-14T23:11:13Z"
+    deployedAt: "2026-12-14T23:11:15Z"
+    id: 0
+    initiatedBy:
+      automated: true
+    revision: d6220dfa05b6946a20dc47e9a1cf8ba1a6ab06a7
+    source:
+      helm:
+        valueFiles:
+        - values-nodeport.yaml
+      path: charts/jenkins
+      repoURL: https://github.com/sarashmul/devops.git
+      targetRevision: HEAD
+  operationState:
+    finishedAt: "2026-12-14T23:11:15Z"
+    message: successfully synced (all tasks run)
+    operation:
+      initiatedBy:
+        automated: true
+      retry:
+        limit: 5
+      sync:
+        prune: true
+        revision: d6220dfa05b6946a20dc47e9a1cf8ba1a6ab06a7
+        source:
+          helm:
+            valueFiles:
+            - values-nodeport.yaml
+          path: charts/jenkins
+          repoURL: https://github.com/sarashmul/devops.git
+          targetRevision: HEAD
+        syncOptions:
+        - CreateNamespace=true
+    phase: Succeeded
+    startedAt: "2026-12-14T23:11:13Z"
+    syncResult:
+      resources:
+      - group: ""
+        hookPhase: Running
+        kind: ServiceAccount
+        message: serviceaccount/jenkins-nodeport unchanged
+        name: jenkins-nodeport
+        namespace: jenkins-nodeport
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Secret
+        message: secret/jenkins-nodeport configured
+        name: jenkins-nodeport
+        namespace: jenkins-nodeport
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: ConfigMap
+        message: configmap/jenkins-nodeport unchanged
+        name: jenkins-nodeport
+        namespace: jenkins-nodeport
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: ConfigMap
+        message: configmap/jenkins-nodeport-jenkins-jcasc-config unchanged
+        name: jenkins-nodeport-jenkins-jcasc-config
+        namespace: jenkins-nodeport
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: PersistentVolumeClaim
+        message: persistentvolumeclaim/jenkins-nodeport unchanged
+        name: jenkins-nodeport
+        namespace: jenkins-nodeport
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: rbac.authorization.k8s.io
+        hookPhase: Running
+        kind: Role
+        message: role.rbac.authorization.k8s.io/jenkins-nodeport-schedule-agents reconciledrole.rbac.authorization.k8s.io/jenkins-nodeport-schedule-agents
+          unchanged
+        name: jenkins-nodeport-schedule-agents
+        namespace: jenkins-nodeport
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: rbac.authorization.k8s.io
+        hookPhase: Running
+        kind: Role
+        message: role.rbac.authorization.k8s.io/jenkins-nodeport-casc-reload reconciledrole.rbac.authorization.k8s.io/jenkins-nodeport-casc-reload
+          unchanged
+        name: jenkins-nodeport-casc-reload
+        namespace: jenkins-nodeport
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: rbac.authorization.k8s.io
+        hookPhase: Running
+        kind: RoleBinding
+        message: rolebinding.rbac.authorization.k8s.io/jenkins-nodeport-watch-configmaps
+          reconciledrolebinding.rbac.authorization.k8s.io/jenkins-nodeport-watch-configmaps
+          unchanged
+        name: jenkins-nodeport-watch-configmaps
+        namespace: jenkins-nodeport
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: rbac.authorization.k8s.io
+        hookPhase: Running
+        kind: RoleBinding
+        message: rolebinding.rbac.authorization.k8s.io/jenkins-nodeport-schedule-agents
+          reconciledrolebinding.rbac.authorization.k8s.io/jenkins-nodeport-schedule-agents
+          unchanged
+        name: jenkins-nodeport-schedule-agents
+        namespace: jenkins-nodeport
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/jenkins-nodeport-agent unchanged
+        name: jenkins-nodeport-agent
+        namespace: jenkins-nodeport
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/jenkins-nodeport created
+        name: jenkins-nodeport
+        namespace: jenkins-nodeport
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - docker.io/jenkins/jenkins:2.580.3-jdk25
+        - docker.io/kiwigrid/k8s-sidecar:2.14.3
+        kind: StatefulSet
+        message: statefulset.apps/jenkins-nodeport configured
+        name: jenkins-nodeport
+        namespace: jenkins-nodeport
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      revision: d6220dfa05b6946a20dc47e9a1cf8ba1a6ab06a7
+      source:
+        helm:
+          valueFiles:
+          - values-nodeport.yaml
+        path: charts/jenkins
+        repoURL: https://github.com/sarashmul/devops.git
+        targetRevision: HEAD
+  reconciledAt: "2026-12-14T23:14:12Z"
+  resourceHealthSource: appTree
+  resources:
+  - kind: ConfigMap
+    name: jenkins-nodeport
+    namespace: jenkins-nodeport
+    status: Synced
+    version: v1
+  - kind: ConfigMap
+    name: jenkins-nodeport-jenkins-jcasc-config
+    namespace: jenkins-nodeport
+    status: Synced
+    version: v1
+  - kind: PersistentVolumeClaim
+    name: jenkins-nodeport
+    namespace: jenkins-nodeport
+    status: Synced
+    version: v1
+  - kind: Secret
+    name: jenkins-nodeport
+    namespace: jenkins-nodeport
+    status: Synced
+    version: v1
+  - kind: Service
+    name: jenkins-nodeport
+    namespace: jenkins-nodeport
+    status: Synced
+    version: v1
+  - kind: Service
+    name: jenkins-nodeport-agent
+    namespace: jenkins-nodeport
+    status: Synced
+    version: v1
+  - kind: ServiceAccount
+    name: jenkins-nodeport
+    namespace: jenkins-nodeport
+    status: Synced
+    version: v1
+  - group: apps
+    kind: StatefulSet
+    name: jenkins-nodeport
+    namespace: jenkins-nodeport
+    status: Synced
+    version: v1
+  - group: rbac.authorization.k8s.io
+    kind: Role
+    name: jenkins-nodeport-casc-reload
+    namespace: jenkins-nodeport
+    status: Synced
+    version: v1
+  - group: rbac.authorization.k8s.io
+    kind: Role
+    name: jenkins-nodeport-schedule-agents
+    namespace: jenkins-nodeport
+    status: Synced
+    version: v1
+  - group: rbac.authorization.k8s.io
+    kind: RoleBinding
+    name: jenkins-nodeport-schedule-agents
+    namespace: jenkins-nodeport
+    status: Synced
+    version: v1
+  - group: rbac.authorization.k8s.io
+    kind: RoleBinding
+    name: jenkins-nodeport-watch-configmaps
+    namespace: jenkins-nodeport
+    status: Synced
+    version: v1
+  sourceHydrator: {}
+  sourceType: Helm
+  summary:
+    images:
+    - docker.io/jenkins/jenkins:2.580.3-jdk25
+    - docker.io/kiwigrid/k8s-sidecar:2.14.3
+  sync:
+    comparedTo:
+      destination:
+        namespace: jenkins-nodeport
+        server: https://kubernetes.default.svc
+      source:
+        helm:
+          valueFiles:
+          - values-nodeport.yaml
+        path: charts/jenkins
+        repoURL: https://github.com/sarashmul/devops.git
+        targetRevision: HEAD
+    revision: d6220dfa05b6946a20dc47e9a1cf8ba1a6ab06a7
+    status: Synced
