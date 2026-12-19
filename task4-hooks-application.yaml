@@ -1,0 +1,17 @@
+project: default
+source:
+  repoURL: https://github.com/sarashmul/devops.git
+  path: task4
+  targetRevision: main
+destination:
+  server: https://kubernetes.default.svc
+  namespace: task4
+syncPolicy:
+  automated:
+    prune: true
+    selfHeal: true
+    enabled: true
+  syncOptions:
+    - CreateNamespace=true
+    - RespectIgnoreDifferences=true
+    - PruneLast=true
