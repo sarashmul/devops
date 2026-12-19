@@ -105,5 +105,5 @@ spec:
       containers:
         - name: task
           image: busybox:1.36
-          command: ["sh", "-c", "echo 'PostSync Job Six'; sleep 5"]
+          command: ["sh", "-c", "echo 'PostSync Job Six!'; sleep 5"]
 
